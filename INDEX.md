@@ -1,6 +1,6 @@
 # Corporate Skills Collection for Claude
 
-> **166 skills** organized across **14 categories**
+> **167 skills** organized across **14 categories**
 > Sources: Anthropic Official, Knowledge Work Plugins, Financial Services Plugins, Community Skills, Custom-Built
 
 ---
@@ -221,12 +221,13 @@ Each subfolder represents a corporate role. Inside each role folder, you'll find
 | slack-messaging | Anthropic KWP | Slack communication |
 | slack-search | Anthropic KWP | Slack search |
 
-### 12 - Procurement & Supply Chain (6 skills)
+### 12 - Procurement & Supply Chain (7 skills)
 | Skill | Source | Description |
 |-------|--------|-------------|
 | rfp-builder | Custom | Request for Proposals |
 | vendor-evaluation | Custom | Vendor comparison |
 | contract-negotiation | Custom | Negotiation prep |
+| freight-broker-loads | Custom | Broker emails and rate confirmation check for small carriers |
 | inventory-forecasting | Custom | Demand forecasting |
 | supplier-scorecard | Custom | Supplier performance |
 | vendor-management | Anthropic KWP | Vendor relationships |
