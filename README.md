@@ -8,7 +8,7 @@
   <a href="https://awesome.re">
     <img src="https://awesome.re/badge-flat2.svg" alt="Awesome" />
   </a>
-  <img src="https://img.shields.io/badge/Skills-166-blue?style=flat-square" alt="166 Skills"/>
+  <img src="https://img.shields.io/badge/Skills-167-blue?style=flat-square" alt="167 Skills"/>
   <img src="https://img.shields.io/badge/Roles-14-green?style=flat-square" alt="14 Categories"/>
   <img src="https://img.shields.io/badge/Claude-Code%20%7C%20Cowork%20%7C%20API-purple?style=flat-square" alt="Claude Platforms"/>
   <a href="https://makeapullrequest.com">
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  166 production-ready skills across 14 categories &mdash; from executive strategy and investment banking to procurement and document processing.
+  167 production-ready skills across 14 categories &mdash; from executive strategy and investment banking to procurement and document processing.
   <br />
   Built for <a href="https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview">Claude Code</a>, <a href="https://claude.ai">Claude Cowork</a>, and any tool supporting the open <code>SKILL.md</code> format.
 </p>
@@ -253,6 +253,7 @@ Open any `SKILL.md` and use the instructions directly as a system prompt or refe
 | [business-case-builder](07-operations/business-case-builder/) | Custom | ROI and business cases |
 | [incident-postmortem](07-operations/incident-postmortem/) | Custom | Blameless postmortems |
 | [process-optimization](07-operations/process-optimization/) | Anthropic KWP | Process improvement |
+| [cargo-van-load-evaluator](07-operations/cargo-van-load-evaluator/) | Custom | Cargo van load profit, verdict, and counter-offer |
 | [resource-planning](07-operations/resource-planning/) | Anthropic KWP | Resource allocation |
 | [vendor-management](07-operations/vendor-management/) | Anthropic KWP | Vendor relationships |
 | [memory-management](07-operations/memory-management/) | Anthropic KWP | Context management |
@@ -376,7 +377,7 @@ awesome-claude-corporate-skills/
 │   └── ...
 ├── 05-sales/                         # 16 skills
 ├── 06-legal-compliance/              # 7 skills
-├── 07-operations/                    # 11 skills
+├── 07-operations/                    # 12 skills
 │   ├── kaizen/SKILL.md               # NEW
 │   └── ...
 ├── 08-it-engineering/                # 14 skills

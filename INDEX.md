@@ -1,6 +1,6 @@
 # Corporate Skills Collection for Claude
 
-> **166 skills** organized across **14 categories**
+> **167 skills** organized across **14 categories**
 > Sources: Anthropic Official, Knowledge Work Plugins, Financial Services Plugins, Community Skills, Custom-Built
 
 ---
@@ -147,7 +147,7 @@ Each subfolder represents a corporate role. Inside each role folder, you'll find
 | canned-responses | Anthropic KWP | Standard legal responses |
 | meeting-briefing | Anthropic KWP | Legal meeting prep |
 
-### 07 - Operations (11 skills)
+### 07 - Operations (12 skills)
 | Skill | Source | Description |
 |-------|--------|-------------|
 | sop-builder | Custom | Standard Operating Procedures |
@@ -155,6 +155,7 @@ Each subfolder represents a corporate role. Inside each role folder, you'll find
 | business-case-builder | Custom | ROI and business cases |
 | incident-postmortem | Custom | Blameless postmortems |
 | process-optimization | Anthropic KWP | Process improvement |
+| cargo-van-load-evaluator | Custom | Cargo van load profit, verdict, and counter-offer |
 | resource-planning | Anthropic KWP | Resource allocation |
 | vendor-management | Anthropic KWP | Vendor relationships |
 | memory-management | Anthropic KWP | Context management |
