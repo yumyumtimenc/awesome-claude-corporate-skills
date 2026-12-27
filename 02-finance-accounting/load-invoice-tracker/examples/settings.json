@@ -1,0 +1,16 @@
+{
+  "language": "tr",
+  "invoice_language": "en",
+  "currency": "USD",
+  "tax_rate": 0,
+  "terms_days": 30,
+  "invoice_prefix": "INV-",
+  "next_number": 1001,
+  "business_name": "Sample Van Transport",
+  "business_address": "100 Example Street\nSampletown, ST 00000",
+  "business_contact": "555-0100 | billing@example.com",
+  "business_ids": "Registration no.: SAMPLE-000",
+  "payment_details": "Bank transfer to Sample Bank, account SAMPLE-0000",
+  "report_year": 2026,
+  "as_of": "2026-12-20"
+}

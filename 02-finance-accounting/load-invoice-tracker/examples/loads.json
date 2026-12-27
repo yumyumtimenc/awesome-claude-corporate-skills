@@ -1,0 +1,27 @@
+[
+  {
+    "date": "2026-10-06", "customer": "Example Freight Brokers", "bill_to": "1 Demo Avenue\nSampletown, ST 00000",
+    "load_ref": "EF-20415", "pickup": "Sampletown, ST", "pickup_date": "2026-10-05",
+    "delivery": "Mockville, ST", "delivery_date": "2026-10-05",
+    "linehaul": 640.00, "fuel_surcharge": 58.40, "documents": "Signed POD, rate confirmation"
+  },
+  {
+    "date": "2026-11-03", "customer": "Demo Logistics", "bill_to": "22 Test Road\nMockville, ST 00000",
+    "load_ref": "DL-7781", "pickup": "Mockville, ST", "pickup_date": "2026-11-01",
+    "delivery": "Port Example, ST", "delivery_date": "2026-11-02",
+    "linehaul": 875.00, "fuel_surcharge": 79.65, "detention": 100.00, "documents": "Signed POD"
+  },
+  {
+    "date": "2026-11-18", "customer": "Example Freight Brokers", "bill_to": "1 Demo Avenue\nSampletown, ST 00000",
+    "load_ref": "EF-20588", "pickup": "Port Example, ST", "pickup_date": "2026-11-17",
+    "delivery": "Sampletown, ST", "delivery_date": "2026-11-17",
+    "linehaul": 520.00, "fuel_surcharge": 41.25, "documents": "Signed POD"
+  },
+  {
+    "date": "2026-12-14", "customer": "Placeholder Parts Co.", "bill_to": "9 Mock Lane\nSampletown, ST 00000",
+    "load_ref": "PP-0312", "pickup": "Sampletown, ST", "pickup_date": "2026-12-11",
+    "delivery": "Far Example, ST", "delivery_date": "2026-12-13",
+    "linehaul": 1180.00, "fuel_surcharge": 112.35, "detention": 75.00,
+    "other": 45.00, "other_note": "Extra stop", "terms_days": 15, "documents": "Signed POD, detention approval"
+  }
+]
