@@ -1,0 +1,64 @@
+{
+  "language": "tr",
+  "currency": "USD",
+  "distance_unit": "mil",
+  "loads": [
+    {
+      "date": "2026-11-03",
+      "from": "Örnek Şehir A",
+      "to": "Örnek Şehir B",
+      "pay": 640,
+      "miles": 410,
+      "broker": "Örnek Broker",
+      "empty_miles": 150
+    },
+    {
+      "date": "2026-11-17",
+      "from": "Örnek Şehir B",
+      "to": "Örnek Şehir C",
+      "pay": 875.5,
+      "miles": 560,
+      "broker": "Deneme Lojistik"
+    },
+    {
+      "date": "2026-12-08",
+      "from": "Örnek Şehir C",
+      "to": "Örnek Şehir A",
+      "pay": 520,
+      "miles": 300,
+      "broker": "Örnek Broker"
+    },
+    {
+      "date": "2026-12",
+      "from": "Örnek Şehir A",
+      "to": "Örnek Şehir D",
+      "pay": 1180,
+      "note": "Gün bilinmiyor"
+    }
+  ],
+  "expenses": [
+    {
+      "date": "2026-11-03",
+      "category": "fuel",
+      "amount": 71.28,
+      "note": "Dizel"
+    },
+    {
+      "date": "2026-11-09",
+      "category": "repair",
+      "amount": 312.75,
+      "note": "Ön fren balatası"
+    },
+    {
+      "date": "2026-12-01",
+      "category": "insurance",
+      "amount": 410,
+      "note": "Aylık ödeme"
+    },
+    {
+      "date": "2026-12-08",
+      "category": "toll",
+      "amount": 22.75
+    }
+  ]
+}

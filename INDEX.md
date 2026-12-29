@@ -1,6 +1,6 @@
 # Corporate Skills Collection for Claude
 
-> **166 skills** organized across **14 categories**
+> **167 skills** organized across **14 categories**
 > Sources: Anthropic Official, Knowledge Work Plugins, Financial Services Plugins, Community Skills, Custom-Built
 
 ---
@@ -38,7 +38,7 @@ Each subfolder represents a corporate role. Inside each role folder, you'll find
 | internal-comms | Anthropic Skills | Internal communications |
 | deep-research | Community | Autonomous multi-step research using Gemini Deep Research Agent |
 
-### 02 - Finance & Accounting (42 skills)
+### 02 - Finance & Accounting (43 skills)
 | Skill | Source | Description |
 |-------|--------|-------------|
 | 3-statements | Anthropic FSP | Three-statement financial models |
@@ -83,6 +83,7 @@ Each subfolder represents a corporate role. Inside each role folder, you'll find
 | spglobal-tear-sheet | S&P Global | Company tear sheets |
 | spglobal-funding-digest | S&P Global | Funding round digests |
 | invoice-organizer | Community | Invoice management |
+| load-log | Custom | Cargo van load and expense log with a PDF report |
 
 ### 03 - Human Resources (9 skills)
 | Skill | Source | Description |
