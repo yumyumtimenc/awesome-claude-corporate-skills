@@ -5,7 +5,7 @@
   loadlog.py edit   log.json L3 change.json change some fields of one entry
   loadlog.py remove log.json L3             delete one entry by its number
   loadlog.py show   log.json                print entries and totals
-  loadlog.py pdf    log.json report.pdf     write the PDF
+  loadlog.py pdf    log.json report.pdf     write the PDF, for one month with --month 2026-12
 """
 import argparse
 import json
@@ -31,6 +31,7 @@ T = {
         broker="Broker / müşteri", pay="Ücret", category="Tür", note="Açıklama", amount="Tutar",
         none="Henüz kayıt yok.", unknown="Tarih yok",
         foot="Gelir eksi gider kasa hesabıdır, vergi hesabı değildir.",
+        undated="Tarihi bilinmeyen {} {} bu aya katılmadı.",
         names="Oca Şub Mar Nis May Haz Tem Ağu Eyl Eki Kas Ara".split(),
         cats=dict(fuel="Yakıt", toll="Geçiş ücreti", repair="Tamir", maintenance="Bakım", insurance="Sigorta",
                   parking="Park", vehicle_payment="Araç taksiti", permits="İzin ve ruhsat", phone="Telefon",
@@ -45,6 +46,7 @@ T = {
         bycat="Expenses by category", no="No.", date="Date", origin="From", dest="To",
         broker="Broker / customer", pay="Pay", category="Category", note="Description", amount="Amount",
         none="No entries yet.", unknown="No date", foot="Income minus expenses is a cash figure, not a tax figure.",
+        undated="{} {} with no date is not counted in this month.",
         names="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
         cats=dict(fuel="Fuel", toll="Tolls", repair="Repair", maintenance="Maintenance", insurance="Insurance",
                   parking="Parking", vehicle_payment="Van payment", permits="Permits", phone="Phone",
@@ -258,7 +260,15 @@ def pdf(args):
     from reportlab.platypus import CondPageBreak, KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table
 
     log = open_log(args.log)
-    w, s = T[log["language"]], totals(log)
+    w, undated = T[log["language"]], Decimal(0)
+    if args.month:
+        if len(when(args.month, "--month")) != 7:
+            raise LogError("--month: write it as YYYY-MM.")
+        undated = sum((Decimal(e[AMOUNT[k]] or 0) for k in FIELDS for e in log[k] if not e["date"]), Decimal(0))
+        log = {**log, **{k: [e for e in log[k] if e["date"][:7] == args.month] for k in FIELDS}}
+        if not any(log[k] for k in FIELDS):
+            raise LogError(f"Nothing is recorded for {args.month}.")
+    s = totals(log)
     # Vera ships with reportlab and, unlike Helvetica, has the Turkish letters.
     pdfmetrics.registerFont(TTFont("Vera", "Vera.ttf"))
     pdfmetrics.registerFont(TTFont("VeraBd", "VeraBd.ttf"))
@@ -305,7 +315,7 @@ def pdf(args):
         return [CondPageBreak(90), Paragraph(name, head)]
 
     cur, unit = log["currency"], log["distance_unit"]
-    story = [Paragraph(w["title"], title)]
+    story = [Paragraph(f"{w['title']}: {pretty(args.month)}" if args.month else w["title"], title)]
     if args.label:
         story.append(p(args.label, 1))
     story += [Paragraph(w["made"].format(pretty(date.today().isoformat())), grey), Spacer(1, 12)]
@@ -326,7 +336,9 @@ def pdf(args):
         story.append(Paragraph(w["gap"], grey))
     if s["fuel"]:
         story.append(Paragraph(w["est"].format(log["mpg"], cur, log["fuel_price"]), grey))
-    if s["months"]:
+    if undated:
+        story.append(Paragraph(w["undated"].format(cash(undated), cur), grey))
+    if s["months"] and not args.month:
         story += section(w["months"])
         story.append(table([w["month"], w["count"], w["income"], w["spent"], w["left"]],
                            [[pretty(m), n, cash(i), cash(x), cash(i - x)] for m, (n, i, x) in s["months"]],
@@ -380,6 +392,7 @@ def main():
             cmd.add_argument("--allow-duplicate", action="store_true")
         if name == "pdf":
             cmd.add_argument("--paper", choices=["LETTER", "A4"], default="LETTER")
+            cmd.add_argument("--month", help="only this month, YYYY-MM")
             cmd.add_argument("--label", help="a line under the title")
         cmd.set_defaults(func=func)
     args = parser.parse_args()

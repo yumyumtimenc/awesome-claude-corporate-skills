@@ -20,7 +20,7 @@ The user tells you their loads and expenses in plain words. You record them in o
 4. **Handle fuel one way per log.** The default is `"fuel": "receipts"`: record what they paid as `fuel` expenses. If they give only miles per gallon, set `"fuel": "estimate"`, `"mpg"` and `"fuel_price"` (look up the current local average) in the first entries file. Each load then keeps its own estimate, and a later price applies to new loads only. The script refuses fuel receipts in an estimate log, because the cost would count twice.
 5. **Add them:** `python scripts/loadlog.py add log.json entries.json`
 6. **Read back what you recorded** in one or two lines with the new totals, so the user can catch a mistake.
-7. **Make the PDF** when they ask or after a batch: `python scripts/loadlog.py pdf log.json report.pdf`. Add `--paper A4` outside North America. Open it and check it before sending.
+7. **Make the PDF** when they ask or after a batch: `python scripts/loadlog.py pdf log.json report.pdf`. Add `--month 2026-12` for one month only; a load counts in the month it is dated. Add `--paper A4` outside North America. Open it and check it before sending.
 
 ## Rules
 
