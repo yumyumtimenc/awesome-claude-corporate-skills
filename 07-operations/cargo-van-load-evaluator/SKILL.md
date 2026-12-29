@@ -18,12 +18,14 @@ Reply in the user's language. In Turkish, call the verdicts **AL** (take), **PAZ
 | Input | Note |
 |-------|------|
 | Loaded miles | Pickup to delivery |
-| Empty miles | To the pickup, plus any empty drive after delivery that the user wants to count |
-| Fuel cost | Total for loaded **and** empty miles, or fuel price and mpg |
+| Empty miles (deadhead) | From where the van is to the pickup, **plus** from the delivery back home |
+| Fuel cost | Total for loaded **and** empty miles, or the current fuel price per gallon and mpg |
 | Tolls | Total for the trip |
 | Offered pay | Total pay, including any fuel surcharge |
 
-Read what you can from the pasted offer, then ask for everything missing in **one** message. Never treat a missing input as zero. If empty miles are unknown, ask where the van is now. If there is no offer yet, leave the pay out and give a price to quote.
+Read what you can from the pasted offer, then ask for everything missing in **one** message. Never treat a missing input as zero. If empty miles are unknown, ask where the van is now and where home is. If there is no offer yet, leave the pay out and give a price to quote.
+
+Always count the drive home empty after delivery, unless the user already has a load back or plans to look for one. Say which one you counted. If you estimate miles yourself, say that they are estimates.
 
 If the offer is a rate per mile, multiply it by the miles it applies to, normally loaded miles, and say so.
 
@@ -34,6 +36,7 @@ These are starting guesses for a US van, not the user's real numbers. Show the o
 | Assumption | Start value | Option | Basis |
 |------------|-------------|--------|-------|
 | Currency, distance | USD, miles | `--currency`, `--distance-unit` | Assumed US |
+| Fuel economy | 17 mpg, gas van | `--fuel-economy` | Cautious start for a gas van; replace with the user's own |
 | Van cost without fuel | $0.30/mile | `--running-cost` | Repairs, tires, insurance, van payment and permits, from [Truxx's 2026 estimate](https://truxx.ai/tools/cost-per-mile-calculator/cargo-van) at 7,000 miles/month |
 | Lowest profit | $0.25/mile | `--floor-profit` | Guess |
 | Target profit | $0.50/mile | `--target-profit` | Guess |
@@ -55,7 +58,7 @@ Run the script from this skill's folder:
 python3 scripts/evaluate_load.py --loaded 400 --empty 100 --fuel 90 --tolls 25 --offer 450
 ```
 
-Replace `--fuel` with `--fuel-price 3.60 --fuel-economy 20` when the user knows the price and mpg only. Use `--other` for parking, a hotel or a helper. Leave out `--offer` to get a quote.
+When the user doesn't know the fuel cost, replace `--fuel 90` with the current price per gallon, such as `--fuel-price 3.60`. Add `--fuel-economy` for another mpg. Look up today's price where the trip starts instead of reusing the one in this example. Use `--other` for parking, a hotel or a helper. Leave out `--offer` to get a quote.
 
 If you can't run scripts, use the same formulas:
 
@@ -79,13 +82,32 @@ Round lowest pay and target pay up to the next $5.
 
 In the NEGOTIATE zone, if the offer is already at or above the lowest pay, say that taking it is still acceptable when the broker won't move.
 
-### 5. Check what the numbers miss
+### 5. Judge a load back differently
+
+When the van is away from home, the user pays for the drive home with or without a load. Add `--empty-home` with the miles home if driven empty:
+
+```bash
+python3 scripts/evaluate_load.py --loaded 550 --empty 70 --fuel 124 --tolls 0 --offer 400 --empty-home 600
+```
+
+`gain_over_driving_home_empty` is how much better off the user is than driving home with no load:
+
+```
+Gain = profit + (fuel per mile + van cost per mile) × empty miles home
+```
+
+- Ask target pay first, as with any load.
+- If the broker won't move and the gain is above zero, taking the load beats going home empty, even when the verdict is REFUSE. Compare it with waiting for a better load.
+- Count a hotel or food in `--other` only if this load causes it. Money already spent doesn't change the choice.
+- The formula leaves out tolls on the empty drive home. Add them to the gain if there are any.
+
+### 6. Check what the numbers miss
 
 Mention only what applies:
 
 - **Fit**: Weight and size against the van's real payload and cargo space. An overweight load is a refusal at any price.
 - **Time**: Waiting, overnight stops, or a late delivery that costs the next load.
-- **Next load**: A weak area at delivery means more empty miles. Add them and run it again.
+- **Next load**: A weak area at delivery means more empty miles. Count them.
 - **Payment**: Slow or unknown broker. Get the agreed price and detention pay in the written rate confirmation.
 
 ## Templates
@@ -131,6 +153,16 @@ Verdict       = NEGOTIATE: ask $515, don't go below $390
 ```
 
 At the same costs, an offer of $515 is TAKE and an offer of $300 is REFUSE, because $390 would need a 30% raise.
+
+**Load back:** the van is 600 miles from home. The load is 550 loaded and 70 empty miles, $124 fuel, no tolls, $400 offered:
+
+```
+Total cost = 124 + (0.30 × 620) = $310, so profit = 400 − 310 = $90
+Verdict    = NEGOTIATE: ask $620, lowest pay $465
+Gain       = 90 + (124 ÷ 620 + 0.30) × 600 = $390 better than driving home empty
+```
+
+If the broker stays at $400 and nothing better is posted, take it.
 
 ## Comparing Loads in a Spreadsheet
 

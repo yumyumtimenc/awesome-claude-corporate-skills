@@ -19,6 +19,7 @@ DEFAULTS = {
     "min_floor_profit": Decimal("75"),     # lowest acceptable profit per load
     "min_target_profit": Decimal("150"),   # wanted profit per load
 }
+FUEL_ECONOMY = Decimal("17")   # miles per gallon, gas van
 FEE_PERCENT = Decimal("0")     # dispatcher or factoring fee, % of pay
 MAX_RAISE_PERCENT = Decimal("25")  # biggest raise worth asking for
 ROUND_TO = Decimal("5")        # round counter-offers up to this step
@@ -47,8 +48,12 @@ def number(text):
 def evaluate(loaded, empty, fuel, tolls, offer, running_cost, floor_profit,
              target_profit, min_floor_profit, min_target_profit, other=Decimal(0),
              fee_percent=FEE_PERCENT, max_raise_percent=MAX_RAISE_PERCENT,
-             round_to=ROUND_TO):
-    """Evaluate a load. Pass offer=None to get a price to quote."""
+             round_to=ROUND_TO, empty_home=None):
+    """Evaluate a load.
+
+    Pass offer=None to get a price to quote. For a load back, pass empty_home:
+    the distance the van would drive home empty without this load.
+    """
     total = loaded + empty
     keep = 1 - fee_percent / 100
     van_cost = running_cost * total
@@ -87,18 +92,24 @@ def evaluate(loaded, empty, fuel, tolls, offer, running_cost, floor_profit,
         verdict=verdict,
         counter_offer=counter,
     )
+    if empty_home is not None:
+        avoided = (fuel / total + running_cost) * empty_home
+        result["gain_over_driving_home_empty"] = cents(profit + avoided)
     return result
 
 
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description="Judge a cargo van load.")
     p.add_argument("--loaded", type=number, required=True, help="loaded distance")
-    p.add_argument("--empty", type=number, required=True, help="empty distance")
+    p.add_argument("--empty", type=number, required=True, help="empty distance: to the pickup and back home after delivery")
     p.add_argument("--offer", type=number, help="offered pay; omit to get a quote")
     p.add_argument("--fuel", type=number, help="total fuel cost for all distance")
     p.add_argument("--fuel-price", type=number, help="price per gallon or litre")
     p.add_argument("--fuel-economy", type=number,
-                   help="distance per gallon or litre, for example mpg or km/l")
+                   help="distance per gallon or litre, for example mpg or km/l; "
+                   f"default {FUEL_ECONOMY} mpg for USD and miles")
+    p.add_argument("--empty-home", type=number,
+                   help="for a load back: distance home if driven empty instead")
     p.add_argument("--tolls", type=number, required=True)
     p.add_argument("--other", type=number, default=Decimal(0),
                    help="other trip costs: parking, hotel, helper")
@@ -119,7 +130,12 @@ def parse_args(argv=None):
         p.error("--round-to must be more than zero")
     if a.fee_percent >= 100:
         p.error("--fee-percent must be below 100")
+    us_units = a.currency.upper() == "USD" and a.distance_unit == "mi"
+    economy_assumed = False
     if a.fuel is None:
+        if a.fuel_price is not None and a.fuel_economy is None and us_units:
+            a.fuel_economy = FUEL_ECONOMY
+            economy_assumed = True
         if a.fuel_price is None or not a.fuel_economy:
             p.error("give --fuel, or both --fuel-price and --fuel-economy")
         a.fuel = (a.loaded + a.empty) / a.fuel_economy * a.fuel_price
@@ -127,11 +143,13 @@ def parse_args(argv=None):
         p.error("give --fuel or the fuel price and economy, not both")
 
     a.assumed = [n for n in DEFAULTS if getattr(a, n) is None]
-    if a.assumed and (a.currency.upper() != "USD" or a.distance_unit != "mi"):
+    if a.assumed and not us_units:
         p.error("the built-in assumptions are in USD and miles; also give "
                 + ", ".join("--" + n.replace("_", "-") for n in a.assumed))
     for n in a.assumed:
         setattr(a, n, DEFAULTS[n])
+    if economy_assumed:
+        a.assumed.append("fuel_economy")
     if a.floor_profit > a.target_profit or a.min_floor_profit > a.min_target_profit:
         p.error("the lowest acceptable profit is above the wanted profit")
     return a
@@ -142,7 +160,8 @@ def main():
     result = evaluate(
         a.loaded, a.empty, a.fuel, a.tolls, a.offer, a.running_cost,
         a.floor_profit, a.target_profit, a.min_floor_profit, a.min_target_profit,
-        a.other, a.fee_percent, a.max_raise_percent, a.round_to)
+        a.other, a.fee_percent, a.max_raise_percent, a.round_to,
+        a.empty_home)
     result["fuel_cost"] = cents(a.fuel)
     result["currency"] = a.currency.upper()
     result["distance_unit"] = a.distance_unit
