@@ -48,6 +48,15 @@ These are starting guesses for a US van, not the user's real numbers. Show the o
 
 All per-mile values apply to **total** miles. Profit here is what is left for the driver's own pay and income tax. The van cost is higher for someone who drives fewer miles, because insurance and van payments are spread over less distance.
 
+As soon as the user gives monthly costs, work out their own van cost and pass it as `--running-cost`:
+
+```
+Van cost per mile = (monthly insurance + van payment + other fixed costs) ÷ monthly total miles
+                    + repairs and tires per mile
+```
+
+Divide yearly costs by 12. If repairs and tires are unknown, start with $0.12 per mile (Truxx gives $0.08-$0.17) and say it is a guess. For example, $600 insurance and $300 van payment over 5,000 miles is $0.18, plus $0.12, so $0.30 per mile. Use total miles, including empty ones, and recalculate when the monthly miles change.
+
 For another currency or kilometers, ask for the user's own van cost and profit goals. Never reuse the dollar-per-mile numbers.
 
 ### 3. Calculate
