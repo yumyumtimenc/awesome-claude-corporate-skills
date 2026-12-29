@@ -164,7 +164,7 @@ Open any `SKILL.md` and use the instructions directly as a system prompt or refe
 | [spglobal-tear-sheet](02-finance-accounting/spglobal-tear-sheet/) | S&P Global | Company tear sheets |
 | [spglobal-funding-digest](02-finance-accounting/spglobal-funding-digest/) | S&P Global | Funding round digests |
 | [invoice-organizer](02-finance-accounting/invoice-organizer/) | Community | Invoice management |
-| [load-invoice-tracker](02-finance-accounting/load-invoice-tracker/) | Custom | Cargo van load invoices, unpaid tracking, and expenses |
+| [load-log](02-finance-accounting/load-log/) | Custom | Cargo van load and expense log with a PDF report |
 
 </details>
 
